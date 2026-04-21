@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granny and Grandpa's Puzzle Mansion</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        h1 { text-align: center; }
+        .room { border: 1px solid #ddd; padding: 20px; margin: 20px; background-color: white; }
+        #score { margin-top: 20px; }
+        #progress-bar { width: 100%; background: #ddd; }
+        #progress { width: 0%; height: 30px; background: #76c7c0; }
+        #win-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); color: white; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Granny and Grandpa's Puzzle Mansion</h1>
+    <div id="rooms">
+        <div class="room" id="room1">Room 1: Solve the riddle!</div>
+        <div class="room" id="room2">Room 2: Find the hidden key!</div>
+        <div class="room" id="room3">Room 3: Unlock the mystery!</div>
+    </div>
+    <div id="score">Score: 0</div>
+    <div id="progress-bar"><div id="progress"></div></div>
+    <button onclick="hint()">Get a Hint</button>
+    <div id="win-modal">
+        <h2>You Won!</h2>
+        <p>Your score: <span id="final-score"></span></p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+    <script>
+        let score = 0;
+        let currentRoom = 0;
+        const rooms = [
+            { riddle: 'I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?', answer: 'echo'},
+            { hint: 'It often occurs in nature.', riddle: 'What has keys but can’t open locks?', answer: 'piano'},
+            { hint: 'Think of a game piece.', riddle: 'I have 6 faces, but not a body. I usually come in a pack. What am I?', answer: 'dice'}
+        ];
+
+        function hint() {
+            if (currentRoom < rooms.length) {
+                alert(rooms[currentRoom].hint);
+            }
+        }
+
+        function checkAnswer(userInput) {
+            if (userInput.toLowerCase() === rooms[currentRoom].answer) {
+                score += 10;
+                document.getElementById('score').innerText = 'Score: ' + score;
+                currentRoom++;
+                updateProgress();
+                if (currentRoom === rooms.length) {
+                    winGame();
+                }
+            } else {
+                alert('Try again!');
+            }
+        }
+
+        function updateProgress() {
+            const progressPercentage = ((currentRoom + 1) / rooms.length) * 100;
+            document.getElementById('progress').style.width = progressPercentage + '%';
+        }
+
+        function winGame() {
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('win-modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('win-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
